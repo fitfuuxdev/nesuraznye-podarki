@@ -6,6 +6,8 @@
 <title>НесуРазные подарки — гелиевые шары, сувениры и упаковка в Красноярске</title>
 <meta name="description" content="Магазин оригинальных подарков и гелиевых шаров на Вильского, 28д в Красноярске. Шары с печатью, композиции, упаковка подарков и доставка. Рейтинг 4,7 на 2ГИС — 157 оценок.">
 <meta name="theme-color" content="#1c1014">
+<script>document.documentElement.classList.add('js');</script>
+<noscript><style>#loader{display:none!important}</style></noscript>
 <meta property="og:title" content="НесуРазные подарки — праздник начинается здесь">
 <meta property="og:description" content="Гелиевые шары, композиции, сувениры и упаковка подарков. Красноярск, Вильского 28д, 2 этаж.">
 <meta property="og:type" content="website">
@@ -37,6 +39,36 @@
 </script>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__balloons">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="loader__inner">
+    <span class="loader__mark">
+      <svg viewBox="0 0 48 48"><path d="M24 5c8.5 0 15 6.4 15 15 0 9.7-9.2 16.4-15 22-5.8-5.6-15-12.3-15-22C9 11.4 15.5 5 24 5z" fill="currentColor"/><path d="M24 42v4" stroke="currentColor" stroke-width="2.4"/><path d="M18 12.5c2-2.4 5-3.6 8-3.2" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55" fill="none"/></svg>
+    </span>
+    <div class="loader__word">НесуРазные<em>подарки</em></div>
+    <div class="loader__meta"><span>собираем праздник</span><b><span id="loaderNum">0</span>%</b></div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+  </div>
+  <div class="loader__curtain"></div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="cursor__ring"><span class="cursor__label">смотреть</span></span>
+  <span class="cursor__dot"></span>
+</div>
+
+<nav class="section-dots" id="sectionDots" aria-label="Секции страницы">
+  <a href="#top" data-dot="top"><i></i><span>Начало</span></a>
+  <a href="#about" data-dot="about"><i></i><span>О нас</span></a>
+  <a href="#catalog" data-dot="catalog"><i></i><span>Каталог</span></a>
+  <a href="#wrapping" data-dot="wrapping"><i></i><span>Упаковка</span></a>
+  <a href="#gallery" data-dot="gallery"><i></i><span>Фото</span></a>
+  <a href="#reviews" data-dot="reviews"><i></i><span>Отзывы</span></a>
+  <a href="#faq" data-dot="faq"><i></i><span>Вопросы</span></a>
+  <a href="#contact" data-dot="contact"><i></i><span>Контакты</span></a>
+</nav>
 <svg class="sprite" aria-hidden="true">
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -139,6 +171,13 @@
         <div class="hero__tag" data-parallax="0.1">
           <span class="hero__tag-icon"><svg><use href="#i-pin"/></svg></span>
           <div><b>Вильского, 28д</b><small>2 этаж · вход без ступеней</small></div>
+        </div>
+        <div class="hero__seal" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="sealPath" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+            <text><textPath href="#sealPath" startOffset="0">несуразные подарки • шары • праздник • </textPath></text>
+          </svg>
+          <span>★</span>
         </div>
         <div class="hero__scribble" aria-hidden="true">праздник<br>начинается<br>здесь</div>
       </div>
@@ -450,6 +489,7 @@
           <footer><b>Ирина Давыденко</b><span>11 декабря 2025</span></footer>
         </article>
       </div>
+      <div class="reviews__progress" aria-hidden="true"><i id="revBar"></i></div>
       <p class="reviews__disclaimer">Отзывы опубликованы в карточке 2ГИС, тексты сокращены без изменения смысла. Полные версии — по ссылке выше.</p>
     </div>
   </section>
@@ -567,6 +607,8 @@
   </div>
 </footer>
 
+<button class="to-top" id="toTop" aria-label="Наверх"><svg style="transform:rotate(-90deg)"><use href="#i-arrow"/></svg></button>
+
 <button class="cart-fab" id="cartFab" hidden aria-label="Открыть корзину">
   <svg><use href="#i-cart"/></svg>
   <span id="cartCount">0</span>
@@ -600,5 +642,6 @@
 </dialog>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/motion.js"></script>
 </body>
 </html>
