@@ -658,7 +658,7 @@ body.has-cursor .cursor{opacity:1}
 .product__foot,.product h3,.product p,.product__top{position:relative;z-index:2}
 
 /* image loading blur-up */
-.js .lazy-img{opacity:0;transform:scale(1.035);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.js .lazy-img{opacity:1;transform:none}
 .js .lazy-img.is-loaded{opacity:1;transform:none}
 .shot img,.wrap__media img,.hero__frame img{background-size:cover;background-position:center;background-repeat:no-repeat}
 

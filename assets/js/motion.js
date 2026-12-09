@@ -42,16 +42,26 @@
     setTimeout(finish, 3500);
   }
 
-  /* ---------- image blur-up ---------- */
+  /* ---------- image loading (never hide photos) ---------- */
   $$('img[src*="assets/img/web/"]').forEach((img) => {
     img.classList.add('lazy-img');
     const done = () => img.classList.add('is-loaded');
-    if (img.complete && img.naturalWidth) done();
+    if (img.complete) done();
     else {
       img.addEventListener('load', done, { once: true });
-      img.addEventListener('error', done, { once: true });
+      img.addEventListener('error', () => {
+        if (img.dataset.fallback) return;
+        const src = img.getAttribute('src') || '';
+        if (src.indexOf('.webp') > -1) {
+          img.dataset.fallback = '1';
+          img.setAttribute('src', src.replace('/web/', '/fallback/').replace('.webp', '.jpg'));
+        }
+        done();
+      }, { once: true });
     }
   });
+  window.addEventListener('load', () => { $$('.lazy-img').forEach((i) => i.classList.add('is-loaded')); });
+  setTimeout(() => { $$('.lazy-img').forEach((i) => i.classList.add('is-loaded')); }, 2000);
 
   /* ---------- custom cursor ---------- */
   if (fine && !reduce) {
