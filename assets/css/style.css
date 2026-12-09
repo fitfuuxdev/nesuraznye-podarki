@@ -750,3 +750,8 @@ body.has-cursor .cursor{opacity:0}
 .loader{animation:loaderFail 0s 6s forwards}
 @keyframes loaderFail{to{display:none}}
 @media(max-width:640px){.to-top{left:12px;bottom:12px}}
+
+@media(max-width:560px){
+  .header__actions .btn--sm{display:none}
+  .header__inner{gap:12px}
+}

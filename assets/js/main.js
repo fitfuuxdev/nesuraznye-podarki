@@ -38,6 +38,9 @@
     } else {
       reveal.forEach((el) => el.classList.add('is-in'));
     }
+    setTimeout(() => {
+      if (!document.querySelector('[data-reveal].is-in')) reveal.forEach((el) => el.classList.add('is-in'));
+    }, 2600);
 
     /* ---------- counters ---------- */
     const stats = $$('.stat[data-count]');
